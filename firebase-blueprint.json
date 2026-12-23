@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Configurações gerais da hamburgueria editáveis pelo administrador.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "address": { "type": "string", "maxLength": 200 },
+        "city": { "type": "string", "maxLength": 100 },
+        "whatsapp": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{10,15}$" },
+        "phoneDisplay": { "type": "string", "maxLength": 30 },
+        "instagram": { "type": "string", "maxLength": 100 },
+        "instagramUrl": { "type": "string", "maxLength": 250 },
+        "pixKey": { "type": "string", "maxLength": 120 },
+        "pixKeyType": { "type": "string", "enum": ["", "cpf", "cnpj", "email", "telefone", "aleatoria"] },
+        "pixHolder": { "type": "string", "maxLength": 120 },
+        "acceptPix": { "type": "boolean" },
+        "acceptCash": { "type": "boolean" },
+        "acceptCredit": { "type": "boolean" },
+        "acceptDebit": { "type": "boolean" },
+        "promoActive": { "type": "boolean" },
+        "promoText": { "type": "string", "maxLength": 160 },
+        "hours": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "address", "whatsapp", "acceptPix", "acceptCash", "acceptCredit", "acceptDebit", "hours"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produto do cardápio de O Porão Hamburgueria.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": ["entradas", "smash", "grelhados", "crispy", "combos_smash", "combos_grelhados", "bebidas"]
+        },
+        "description": { "type": "string", "maxLength": 500 },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "promoActive": { "type": "boolean" },
+        "awaitingPrice": { "type": "boolean" },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "beverageTone": { "type": "string", "maxLength": 40 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "description", "price", "awaitingPrice", "available", "featured", "sortOrder"]
+    },
+    "Addon": {
+      "title": "Addon",
+      "description": "Adicional autorizado e cadastrado exclusivamente pelo administrador.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "price": { "type": "number" },
+        "available": { "type": "boolean" },
+        "categories": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "available", "categories"]
+    },
+    "Neighborhood": {
+      "title": "Neighborhood",
+      "description": "Bairro atendido e sua respectiva taxa de entrega configurada pelo administrador.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "fee": { "type": "number" },
+        "active": { "type": "boolean" },
+        "estimatedMinutes": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "fee", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido real realizado por um cliente (PII restrito exclusivamente ao administrador).",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 20, "pattern": "^[0-9A-Za-z\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": ["recebido", "confirmado", "preparando", "saiu_entrega", "pronto_retirada", "concluido", "cancelado"]
+        },
+        "fulfillment": { "type": "string", "enum": ["delivery", "retirada"] },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 25 },
+        "neighborhood": { "type": "string", "maxLength": 100 },
+        "street": { "type": "string", "maxLength": 160 },
+        "number": { "type": "string", "maxLength": 20 },
+        "complement": { "type": "string", "maxLength": 120 },
+        "reference": { "type": "string", "maxLength": 160 },
+        "paymentMethod": { "type": "string", "enum": ["pix", "dinheiro", "credito", "debito"] },
+        "needsChange": { "type": "boolean" },
+        "changeFor": { "type": "number" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "deliveryFeePending": { "type": "boolean" },
+        "total": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "dateKey": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "status",
+        "fulfillment",
+        "customerName",
+        "customerPhone",
+        "paymentMethod",
+        "needsChange",
+        "items",
+        "subtotal",
+        "deliveryFee",
+        "deliveryFeePending",
+        "total",
+        "dateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Avaliação real enviada por um cliente.",
+      "type": "object",
+      "properties": {
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorName", "rating", "comment", "approved", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Usuário autorizado a acessar o painel administrativo.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 150 },
+        "name": { "type": "string", "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "createdAt"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "Registro de inicialização do cardápio padrão no banco.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "productCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "productCount", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Documento único de configurações da loja (/settings/store)."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catálogo completo de produtos do cardápio."
+    },
+    "/addons/{addonId}": {
+      "schema": { "$ref": "#/entities/Addon" },
+      "description": "Adicionais autorizados cadastrados pelo proprietário."
+    },
+    "/neighborhoods/{neighborhoodId}": {
+      "schema": { "$ref": "#/entities/Neighborhood" },
+      "description": "Bairros atendidos e taxas de entrega."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Pedidos de clientes (leitura/edição restrita ao administrador)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Avaliações reais de clientes (moderadas pelo administrador)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Lista de administradores autorizados por UID."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "Metadados de controle do catálogo inicial (/meta/seed_status)."
+    }
+  }
+}

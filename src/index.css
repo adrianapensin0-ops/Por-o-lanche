@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian: #0C0B0A;
+  --color-charcoal: #141210;
+  --color-surface: #1A1714;
+  --color-surface-hover: #221E1A;
+  --color-cream: #F5F0E6;
+  --color-beige: #C8BCA8;
+  --color-sand: #8E8272;
+  --color-crimson: #881D1D;
+  --color-crimson-bright: #A92525;
+  --color-ember: #C2410C;
+  --color-ember-bright: #D9531E;
+}
+
+@layer base {
+  html {
+    background-color: #0C0B0A;
+    color: #F5F0E6;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0C0B0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2620;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #423930;
+}
+
+/* Hide scrollbars inside horizontal category rail */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth focus visible ring */
+:focus-visible {
+  outline: 2px solid #D9531E;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

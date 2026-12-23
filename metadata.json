@@ -1,0 +1,6 @@
+{
+  "name": "O Porão Hamburgueria",
+  "description": "Cardápio artesanal, pedidos online, WhatsApp e painel administrativo para O Porão Hamburgueria em Umuarama – PR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
